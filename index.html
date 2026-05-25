@@ -1,0 +1,1246 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(188, 130, 80, 0.18), transparent 30%),
+    radial-gradient(circle at 92% 24%, rgba(96, 103, 77, 0.14), transparent 28%),
+    linear-gradient(180deg, #f7f0e4 0%, var(--bg) 46%, #eee2d0 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.36;
+  background-image:
+    linear-gradient(rgba(38, 35, 29, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 35, 29, 0.02) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  width: min(var(--max), calc(100% - 48px));
+  margin: 22px auto 0;
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 13px 16px 13px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(251, 246, 234, 0.72);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 18px;
+  z-index: 20;
+  box-shadow: 0 12px 36px rgba(54, 42, 28, 0.08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--ink);
+  background: rgba(38, 35, 29, 0.06);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+main {
+  width: min(var(--max), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 76px 0 34px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.65fr);
+  gap: 42px;
+  align-items: stretch;
+}
+
+.eyebrow {
+  margin: 0 0 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(82px, 11vw, 154px);
+  line-height: 0.92;
+  letter-spacing: -0.08em;
+  font-weight: 500;
+}
+
+.role {
+  width: min(760px, 100%);
+  margin: 28px 0 0;
+  font-size: clamp(24px, 3.1vw, 45px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  font-weight: 680;
+}
+
+.value {
+  width: min(720px, 100%);
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.hero-proofs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.hero-proofs span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(251, 246, 234, 0.62);
+  color: #413a31;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.btn {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 760;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: #fffaf0;
+  background: var(--accent-dark);
+  box-shadow: 0 16px 32px rgba(109, 59, 34, 0.18);
+}
+
+.btn-secondary {
+  border: 1px solid var(--line-strong);
+  background: rgba(251, 246, 234, 0.66);
+}
+
+.hero-panel {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(145deg, rgba(255, 250, 240, 0.88), rgba(239, 228, 210, 0.72));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-height: 530px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(156, 90, 50, 0.28);
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: 142px;
+  width: calc(100% - 44px);
+  height: 1px;
+  background: var(--line);
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.availability {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.availability strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.stamp {
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent-dark);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 15px;
+  line-height: 1.15;
+  transform: rotate(8deg);
+}
+
+.monogram {
+  position: relative;
+  z-index: 1;
+  margin: auto 0;
+  font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(78px, 8vw, 124px);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+  color: rgba(38, 35, 29, 0.88);
+}
+
+.monogram span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+
+.panel-bottom {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 16px;
+}
+
+.sales-thesis {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 250, 240, 0.72);
+  border: 1px solid var(--line);
+}
+
+.sales-thesis b {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 8px;
+}
+
+.sales-thesis p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.quick-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.quick-contact a,
+.quick-contact div {
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(38, 35, 29, 0.045);
+  border: 1px solid rgba(38, 35, 29, 0.08);
+}
+
+.quick-contact strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.proof-strip {
+  margin: 18px 0 96px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.proof-item {
+  padding: 24px 20px 26px;
+  min-height: 154px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(251, 246, 234, 0.28);
+}
+
+.proof-item:last-child {
+  border-right: 0;
+}
+
+.proof-item .num {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+.proof-item .label {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+section {
+  scroll-margin-top: 110px;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 0.42fr 1fr;
+  gap: 38px;
+  align-items: end;
+  margin-bottom: 34px;
+}
+
+.section-kicker {
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+  font-weight: 500;
+  font-size: clamp(42px, 5.6vw, 82px);
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+}
+
+.section-subtitle {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 650px;
+}
+
+.work {
+  padding: 0 0 108px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+
+.case {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(251, 246, 234, 0.72);
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(62, 47, 28, 0.08);
+}
+
+.case-large {
+  grid-row: span 2;
+  min-height: 590px;
+  padding: 34px;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.92), rgba(235, 220, 198, 0.78));
+}
+
+.case-small {
+  min-height: 286px;
+  padding: 28px;
+}
+
+.case-number {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 42px;
+  color: rgba(38, 35, 29, 0.18);
+  letter-spacing: -0.08em;
+}
+
+.case-meta {
+  margin: 0 0 18px;
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.case h3 {
+  margin: 0;
+  max-width: 670px;
+  font-size: clamp(27px, 3.2vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  font-weight: 760;
+}
+
+.case-small h3 {
+  font-size: 28px;
+  max-width: 420px;
+}
+
+.result-mark {
+  margin: 44px 0 36px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: clamp(58px, 7vw, 96px);
+  line-height: 0.88;
+  letter-spacing: -0.08em;
+  color: var(--accent-dark);
+}
+
+.result-mark span {
+  display: block;
+  margin-top: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.case-points {
+  display: grid;
+  gap: 18px;
+}
+
+.point {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.point b {
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.point p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.case-small .point {
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+}
+
+.case-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(156, 90, 50, 0.1);
+  color: var(--accent-dark);
+  font-size: 14px;
+  font-weight: 760;
+}
+
+.experience {
+  padding: 96px 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.experience-list {
+  border-top: 1px solid var(--line);
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 0.78fr;
+  gap: 28px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.date {
+  color: var(--soft);
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.job h3 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.job .org {
+  margin: 8px 0 0;
+  color: var(--accent-dark);
+  font-weight: 760;
+  font-size: 15px;
+}
+
+.job p,
+.job-detail p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.job-detail {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.tagline {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: rgba(251, 246, 234, 0.56);
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.about {
+  padding: 96px 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.78fr;
+  gap: 42px;
+  align-items: start;
+}
+
+.about-copy {
+  padding: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: rgba(251, 246, 234, 0.66);
+  box-shadow: 0 18px 54px rgba(62, 47, 28, 0.07);
+}
+
+.about-copy p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.82;
+}
+
+.about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.about-copy strong {
+  color: var(--ink);
+  font-weight: 780;
+}
+
+.about-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.about-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 250, 240, 0.58);
+}
+
+.about-card h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.chip {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(38, 35, 29, 0.035);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.edu-line {
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.edu-line strong {
+  color: var(--ink);
+}
+
+.contact {
+  padding: 96px 0 40px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 42px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.92), rgba(236, 222, 201, 0.86));
+  box-shadow: var(--shadow);
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 46px;
+  align-items: end;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  right: -240px;
+  top: -220px;
+  border: 1px solid rgba(156, 90, 50, 0.22);
+}
+
+.contact-card h2 {
+  position: relative;
+  max-width: 760px;
+}
+
+.contact-card p {
+  position: relative;
+  margin: 22px 0 0;
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.76;
+}
+
+.contact-actions {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 250, 240, 0.62);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-link strong {
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0 44px;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .hero-grid,
+  .work-grid,
+  .about-layout,
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    min-height: 420px;
+  }
+
+  .proof-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .proof-item:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .proof-item:last-child {
+    grid-column: span 2;
+  }
+
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .experience-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .job-detail {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .case-large {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header,
+  main {
+    width: min(100% - 28px, var(--max));
+  }
+
+  .site-header {
+    top: 10px;
+    margin-top: 12px;
+  }
+
+  .header-cta {
+    padding: 0 14px;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
+  h1 {
+    font-size: clamp(72px, 22vw, 108px);
+  }
+
+  .role {
+    font-size: 28px;
+  }
+
+  .value {
+    font-size: 16.5px;
+  }
+
+  .hero-panel,
+  .case-large,
+  .case-small,
+  .about-copy,
+  .about-card,
+  .contact-card {
+    padding: 22px;
+    border-radius: 26px;
+  }
+
+  .quick-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .proof-strip {
+    grid-template-columns: 1fr;
+    margin-bottom: 70px;
+  }
+
+  .proof-item,
+  .proof-item:nth-child(2n),
+  .proof-item:last-child {
+    grid-column: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .proof-item:last-child {
+    border-bottom: 0;
+  }
+
+  .point,
+  .case-small .point {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .experience,
+  .about,
+  .contact {
+    padding: 70px 0;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}
+      <div class="hero-proofs" aria-label="核心证明">
+        <span>到岗 2 个月独立签约 2 个百万级咨询订单</span>
+        <span>到岗首周成交美国、法国海外客户</span>
+        <span>参与 TCL、卫龙等头部客户项目</span>
+        <span>团中央入库专家 / 创业导师</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:229614921@qq.com?subject=面试邀约 / ToB销售合作">预约一次沟通</a>
+        <a class="btn btn-secondary" href="#work">查看代表成果</a>
+      </div>
+    </div>
+
+    <aside class="hero-panel" aria-label="个人定位摘要">
+      <div class="panel-top">
+        <div class="availability">
+          Based in Shenzhen
+          <strong>应聘方向：阿里巴巴国际站高级客户经理 / ToB 销售</strong>
+        </div>
+        <div class="stamp">Open<br />for<br />Growth</div>
+      </div>
+
+      <div class="monogram">
+        ToB<br />Deal<br />Maker
+        <span>Key account development · consulting sales · overseas fulfillment</span>
+      </div>
+
+      <div class="panel-bottom">
+        <div class="sales-thesis">
+          <b>Sales thesis</b>
+          <p>从客户询盘、订单转化、利润空间、履约成本与复购增长倒推销售方案，而不是只卖单点产品。</p>
+        </div>
+        <div class="quick-contact">
+          <a href="tel:+8613137308868">
+            <strong>Phone</strong>
+            131 3730 8868
+          </a>
+          <a href="mailto:229614921@qq.com">
+            <strong>Email</strong>
+            229614921@qq.com
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="proof-strip" aria-label="Proof strip">
+  <div class="proof-item">
+    <div class="num">2×</div>
+    <div class="label">到岗 2 个月，独立签约光华科技、乐动机器人 2 个百万级企业咨询订单。</div>
+  </div>
+  <div class="proof-item">
+    <div class="num">1 周</div>
+    <div class="label">跨境物流客户开发，到岗首周独立完成美国、法国海外客户成交。</div>
+  </div>
+  <div class="proof-item">
+    <div class="num">2 万英镑</div>
+    <div class="label">支持“画境”项目获得花旗银行副行长无偿投资支持，并对接资本与政府资源。</div>
+  </div>
+  <div class="proof-item">
+    <div class="num">顶部</div>
+    <div class="label">经历覆盖 TCL、卫龙、泡泡玛特、名创优品、顾家家居等头部品牌与项目场景。</div>
+  </div>
+  <div class="proof-item">
+    <div class="num">3.61</div>
+    <div class="label">本科 GPA 3.61/4，专业第一；连续四年奖学金，兼具学习力与执行韧性。</div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-label="Featured results / Selected work">
+  <div class="section-head">
+    <div class="section-kicker">Selected work</div>
+    <div>
+      <h2>三个结果，展示复杂销售如何真正落地。</h2>
+      <p class="section-subtitle">不是口号式销售，而是在非刚需、高客单价、长决策链和海外履约场景里，把关键人、议题和方案推到成交。</p>
+    </div>
+  </div>
+
+  <div class="work-grid">
+    <article class="case case-large">
+      <div class="case-number">01</div>
+      <p class="case-meta">乔诺咨询 · 华为系 TOP1 企业咨询公司</p>
+      <h3>在企业咨询非刚需场景中，2 个月内独立签下 2 个百万级订单。</h3>
+
+      <div class="result-mark">
+        2个月 / 2个百万级
+        <span>客户包括光华科技、乐动机器人，均为上市公司 / 头部产业链企业相关客户。</span>
+      </div>
+
+      <div class="case-points">
+        <div class="point">
+          <b>Context</b>
+          <p>企业咨询属于高客单价、非刚需、长决策链服务，客户内部涉及老板、N-1 核心管理层与多个业务议题。</p>
+        </div>
+        <div class="point">
+          <b>Ownership</b>
+          <p>独立推进高层信任建立、关键人判断、战略 / 人力 / 供应链 / 营销等议题挖掘，牵引客户从模糊痛点进入付费决策。</p>
+        </div>
+        <div class="point">
+          <b>Result</b>
+          <p>到岗 2 个月内独立签约光华科技、乐动机器人 2 个百万级企业咨询订单，并参与 TCL、卫龙等头部客户项目。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case case-small">
+      <div class="case-number">02</div>
+      <p class="case-meta">拓普达跨境物流 · 海外客户开发</p>
+      <h3>到岗首周完成美国、法国客户成交。</h3>
+      <div class="case-points">
+        <div class="point">
+          <b>Context</b>
+          <p>公司服务泡泡玛特、名创优品、顾家家居等 Top 品牌，客户高度关注成本、时效、清关与履约稳定性。</p>
+        </div>
+        <div class="point">
+          <b>Ownership</b>
+          <p>独立处理货物属性、目的国、渠道选择、报价、清关、尾程、异常处理与售后履约方案。</p>
+        </div>
+        <div class="point">
+          <b>Result</b>
+          <p>首周即完成美法海外客户成交，并能从物流履约反推外贸客户的询盘、转化、利润与复购诉求。</p>
+        </div>
+      </div>
+      <div class="case-highlight">海外成交 · 履约型销售</div>
+    </article>
+
+    <article class="case case-small">
+      <div class="case-number">03</div>
+      <p class="case-meta">上海恒创金疆 · CFO / 资源整合</p>
+      <h3>为“画境”项目连接资本、政府与海外资源。</h3>
+      <div class="case-points">
+        <div class="point">
+          <b>Context</b>
+          <p>软件 / 平台型项目需要融资表达、资源背书、政企合作与商业化路径同时推进。</p>
+        </div>
+        <div class="point">
+          <b>Ownership</b>
+          <p>设计合作路径，对接天图资本、清智资本、IMan Investment、地方政府、海外政府机构与 JETRO 等资源。</p>
+        </div>
+        <div class="point">
+          <b>Result</b>
+          <p>获得投资 / 资源支持，并获得花旗银行副行长 2 万英镑无偿投资支持，推动项目出海日本。</p>
+        </div>
+      </div>
+      <div class="case-highlight">资本资源 · 商业化落地</div>
+    </article>
+  </div>
+</section>
+
+<section class="experience" id="experience" aria-label="Experience">
+  <div class="section-head">
+    <div class="section-kicker">Experience</div>
+    <div>
+      <h2>从成交一线到资源整合，持续服务复杂商业场景。</h2>
+      <p class="section-subtitle">经历横跨企业咨询、跨境物流、投融资资源整合、硬科技创业训练与内容商业化。</p>
+    </div>
+  </div>
+
+  <div class="experience-list">
+    <article class="experience-row">
+      <div class="date">2025—2026</div>
+      <div class="job">
+        <h3>客户顾问</h3>
+        <div class="org">乔诺咨询｜华为系 TOP1 企业咨询公司</div>
+        <p>面向上市公司 / 头部企业，推进百万级企业咨询成交与高层需求激发。</p>
+      </div>
+      <div class="job-detail">
+        <span class="tagline">百万级企业咨询成交</span>
+        <p>独立签约光华科技、乐动机器人；参与 TCL、卫龙等头部客户项目，沉淀复杂组织关键人判断与高层信任建立能力。</p>
+      </div>
+    </article>
+
+    <article class="experience-row">
+      <div class="date">2026</div>
+      <div class="job">
+        <h3>跨境物流客户开发</h3>
+        <div class="org">拓普达跨境物流</div>
+        <p>面向海外客户与出海品牌，提供渠道、报价、清关、时效、尾程与售后履约方案。</p>
+      </div>
+      <div class="job-detail">
+        <span class="tagline">首周成交美法客户</span>
+        <p>所在公司服务泡泡玛特、名创优品、顾家家居等 Top 品牌；理解“平台 + 营销 + 服务 + 履约”的组合型顾问式销售。</p>
+      </div>
+    </article>
+
+    <article class="experience-row">
+      <div class="date">2024—2025</div>
+      <div class="job">
+        <h3>CFO</h3>
+        <div class="org">上海恒创金疆网络科技有限公司</div>
+        <p>参与创业项目咨询、投融资与产业资源整合，连接高校、企业、政府、顶级创投机构与海外政府机构。</p>
+      </div>
+      <div class="job-detail">
+        <span class="tagline">投融资 / 政企资源整合</span>
+        <p>支持北京憧想科技“画境”项目获得天图资本、清智资本、IMan Investment 等支持，并推动出海日本与 JETRO 等资源对接。</p>
+      </div>
+    </article>
+
+    <article class="experience-row">
+      <div class="date">2024—2025</div>
+      <div class="job">
+        <h3>硬科技创业、产品与项目训练</h3>
+        <div class="org">李泽湘教授创业体系 / XbotPark 基地</div>
+        <p>系统学习创业、产品、项目与产业项目逻辑，形成产品 / 项目经理视角与销售解决方案拆解能力。</p>
+      </div>
+      <div class="job-detail">
+        <span class="tagline">产业项目方法论</span>
+        <p>从产业趋势、用户痛点、产品定义、商业模式、供应链 / 交付路径、融资表达与增长复盘理解项目落地。</p>
+      </div>
+    </article>
+
+    <article class="experience-row">
+      <div class="date">Early</div>
+      <div class="job">
+        <h3>创始人</h3>
+        <div class="org">自媒体工作室</div>
+        <p>搭建今日头条等图文账号矩阵，负责选题、流量复盘、商务报价与品牌合作。</p>
+      </div>
+      <div class="job-detail">
+        <span class="tagline">内容获客与品牌商业化</span>
+        <p>获得蔚来、OPPO 等品牌广告合作，单条广告报价 1w+，完成早期商业闭环。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about" aria-label="About">
+  <div class="section-head">
+    <div class="section-kicker">About</div>
+    <div>
+      <h2>更适合需要“懂业务、能开局、能推进”的销售角色。</h2>
+    </div>
+  </div>
+
+  <div class="about-layout">
+    <div class="about-copy">
+      <p>
+        我是李泽同，目前 base 深圳，职业主线聚焦 <strong>ToB 销售、大客户开发与跨境电商增长</strong>。我的优势不是单一话术，而是能够快速理解客户的经营链路、决策结构与真实收益点，把复杂需求拆成可沟通、可报价、可交付的方案。
+      </p>
+      <p>
+        在乔诺咨询，我验证了自己在高客单价、长决策链场景下的成交能力；在跨境物流业务中，我补齐了对海外客户、成本时效、清关履约与复购增长的理解；在连续创业与 CFO 经历中，我长期对接资本、政府、企业与海外机构，形成资源整合与商业化推进能力。
+      </p>
+      <p>
+        这些经历共同指向一个能力模型：能进入复杂组织，找到关键人，定义核心议题，建立信任，并把机会推进到成交与后续增长。
+      </p>
+    </div>
+
+    <div class="about-stack">
+      <div class="about-card">
+        <h3>擅长领域</h3>
+        <div class="chips">
+          <span class="chip">ToB 顾问式销售</span>
+          <span class="chip">大客户开发</span>
+          <span class="chip">跨境电商履约</span>
+          <span class="chip">高层信任建立</span>
+          <span class="chip">复杂决策链推进</span>
+          <span class="chip">投融资表达</span>
+          <span class="chip">政企资本资源整合</span>
+          <span class="chip">内容获客商业化</span>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <h3>教育与硬实力</h3>
+        <div class="edu-line">
+          <div><strong>吉林建筑大学｜工程管理｜本科</strong></div>
+          <div>GPA 3.61/4，专业第一；连续四年奖学金，校优秀毕业生、校优秀毕业设计。</div>
+          <div>BIM 三证认证；BIM 方向 SCI 4 篇、专著 1 本、EI 会议一作 2 篇、维普一作 5 篇、实用新型专利 4 项。</div>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <h3>身份背书</h3>
+        <div class="edu-line">
+          <div>团中央入库专家</div>
+          <div>上合组织青年创业交流基地创业导师</div>
+          <div>连续创业者，具备产品、项目、融资与商业化复盘视角。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-label="Contact">
+  <div class="contact-card">
+    <div>
+      <div class="section-kicker">Contact</div>
+      <h2>让我们聊聊增长、客户与成交。</h2>
+      <p>
+        欢迎就阿里巴巴国际站高级客户经理 / ToB 销售岗位、跨境电商客户开发、企业咨询成交或商务合作进行沟通。
+      </p>
+    </div>
+
+    <div class="contact-actions">
+      <a class="contact-link" href="mailto:229614921@qq.com?subject=面试邀约 / 商务合作">
+        <span>邮箱</span>
+        <strong>229614921@qq.com</strong>
+      </a>
+      <a class="contact-link" href="tel:+8613137308868">
+        <span>手机</span>
+        <strong>131 3730 8868</strong>
+      </a>
+      <div class="contact-link">
+        <span>城市</span>
+        <strong>深圳</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© 李泽同 · Personal Website Homepage</span>
+  <span>ToB Sales / Key Account Development / Cross-border Ecommerce</span>
+</footer>
